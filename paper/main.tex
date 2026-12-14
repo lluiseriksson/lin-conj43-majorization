@@ -45,7 +45,7 @@
 \maketitle
 
 \begin{abstract}
-In 2016, Minghua Lin conjectured that for all $n \times n$ positive semidefinite matrices $A, B$ and all $p > 0$, the additive eigenvalue majorization $\lambda(A^2 + |BA|^p) \succ \lambda(A^2 + |AB|^p)$ holds (Commun.\ Contemp.\ Math.\ 19(5), 2017, Conjecture~4.3). While the implied determinantal inequality $\det(A^2 + |BA|^p) \le \det(A^2 + |AB|^p)$ was subsequently proved for all $p \ge 0$, the majorization conjecture itself has remained open. We establish a sharp phase transition at $p = 2$ and resolve the conjecture across all regimes except intermediate Ky Fan sums in dimensions $n \ge 4$ for $0 < p < 2$. Specifically: (1) we disprove Lin's conjecture for every real exponent $p > 2$ and every dimension $n \ge 3$, constructing two closed-form positive definite families for which the spectral-norm (top-eigenvalue) inequality and the bottom-eigenvalue (Ky Fan $(n-1)$-sum) inequality each fail; this also corrects a published misquotation of Lin and Wolkowicz (2012, Corollary~2.3) for all even integers $p = 2k \ge 4$; (2) using Hansen's operator inequality and a Pick-function inversion lemma, we prove the spectral-norm inequality $\|A^2 + f(|BA|^2)\|_\infty \ge \|A^2 + f(|AB|^2)\|_\infty$ for every $n \ge 1$ and every operator monotone function $f$ on $(0, \infty)$, completely resolving the spectral-norm relaxation across all $(n, p)$ (it holds for all $n \ge 1$ if and only if $0 < p \le 2$), and we exhibit an exact rational $4 \times 4$ witness showing that scalar dual-convexity is strictly insufficient in dimensions $n \ge 4$; (3) via a five-line isospectral $XY/YX$ factorization, we prove full majorization for $H E H + a^2 E^{-1} - b^2 E + c I$ for all $n \ge 1$, resolving $p = 2$ and $p = -2$ globally and giving an exact characterization in dimension $n = 3$ (Lin's conjecture holds for $n = 3$ if and only if $0 < p \le 2$); and (4) we prove full majorization for all $p > 0$ when $n \le 2$ or $\rank(B) \le 1$, together with universal spectral-projection domination and the Frobenius norm inequality $\|A^2 + |BA|^p\|_2 \ge \|A^2 + |AB|^p\|_2$ for all $n \ge 1$ and $p > 0$.
+In 2016, Minghua Lin conjectured that for all $n \times n$ positive semidefinite matrices $A, B$ and all $p > 0$, the additive eigenvalue majorization $\lambda(A^2 + |BA|^p) \succ \lambda(A^2 + |AB|^p)$ holds (Commun.\ Contemp.\ Math.\ 19(5), 2017, Conjecture~4.3). While the implied determinantal inequality $\det(A^2 + |BA|^p) \le \det(A^2 + |AB|^p)$ was subsequently proved for all $p \ge 0$, the majorization conjecture itself has remained open. We establish a sharp phase transition at $p = 2$ and resolve the conjecture across all regimes except intermediate Ky Fan sums (and unconditional bottom eigenvalues) in dimensions $n \ge 4$ for $0 < p < 2$. Specifically: (1) we disprove Lin's conjecture for every real exponent $p > 2$ and every dimension $n \ge 3$, constructing two closed-form positive definite families for which the spectral-norm (top-eigenvalue) inequality and the bottom-eigenvalue (Ky Fan $(n-1)$-sum) inequality each fail, with exact hand-verifiable rational certificates at $p = 4$ correcting a published misquotation of Lin and Wolkowicz (2012, Corollary~2.3) for all even integers $p = 2k \ge 4$; (2) using Hansen's operator inequality and a shifted Pick-function inversion lemma extending work of Ando and Uchiyama, we prove $\lambda_1(A^2 + f(|BA|^2)) \ge \lambda_1(A^2 + f(|AB|^2))$ for every $n \ge 1$ and every operator monotone function $f$, completely resolving the spectral-norm relaxation across all $(n, p)$ (it holds for all $n \ge 1$ if and only if $0 < p \le 2$), and we exhibit an explicit rational $4 \times 4$ witness showing that scalar dual-convexity is strictly insufficient in dimensions $n \ge 4$; (3) via a five-line isospectral $XY/YX$ factorization, we prove full majorization for $H E H + a^2 E^{-1} - b^2 E + c I$ for all $n \ge 1$, recovering the $p = 2$ case of Lin and Wolkowicz (2012), establishing the new negative-exponent counterpart $p = -2$, and yielding an exact characterization in dimension $n = 3$ (Lin's conjecture holds for $n = 3$ if and only if $0 < p \le 2$); and (4) we prove full majorization for all $p > 0$ when $n \le 2$ or $\rank(B) \le 1$, together with universal spectral-projection domination and the Frobenius norm inequality $\|A^2 + |BA|^p\|_2 \ge \|A^2 + |AB|^p\|_2$ for all $n \ge 1$ and $p > 0$.
 \end{abstract}
 
 \section{Introduction and Main Results}
@@ -70,7 +70,7 @@ In Section~4 of~\cite{Lin17}, Lin also remarked that ``in \cite[Corollary~2.3]{L
 \[
   \lambda\bigl(A^2 + (AB)^k (BA)^k\bigr) \succ \lambda\bigl(A^2 + (BA)^k (AB)^k\bigr).
 \]
-At $k = 1$, $(AB)(BA) = A B^2 A = |BA|^2$ and $(BA)(AB) = B A^2 B = |AB|^2$. For every $k \ge 2$, however, $(AB)^k (BA)^k$ differs from $|BA|^{2k} = (A B^2 A)^k$ whenever $A$ and $B$ do not commute. As Theorem~\ref{thm:refutation} and Proposition~\ref{prop:p4_witnesses} prove below, \eqref{eq:lin_conj} is in fact \emph{false} for every real $p > 2$ and every $n \ge 3$, including every even integer $p = 2k \ge 4$.
+At $k = 1$, $(AB)(BA) = A B^2 A = |BA|^2$ and $(BA)(AB) = B A^2 B = |AB|^2$, so the $p = 2$ case of~\eqref{eq:lin_conj} is already contained in~\cite[Corollary~2.3]{LW12}. For every $k \ge 2$, however, $(AB)^k (BA)^k$ differs from $|BA|^{2k} = (A B^2 A)^k$ whenever $A$ and $B$ do not commute. As Theorem~\ref{thm:refutation} and Proposition~\ref{prop:p4_witnesses} prove below, \eqref{eq:lin_conj} is in fact \emph{false} for every real $p > 2$ and every $n \ge 3$, including every even integer $p = 2k \ge 4$.
 
 Our analysis begins with an exact coordinate bijection (Proposition~\ref{prop:bijection}) that eliminates all fractional matrix powers: for strictly positive definite $A, B > 0$, setting $E = |BA|^{-2} > 0$ and $H = V^* (ABA) V > 0$ (where $BA = U |BA| V^*$ is a singular value decomposition) converts~\eqref{eq:lin_conj} into the comparison
 \begin{equation}\label{eq:HE_form}
@@ -83,6 +83,7 @@ Table~\ref{tab:summary} summarizes the complete resolution map established in th
 \begin{table}[t]
 \centering
 \scriptsize
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}llll@{}}
 \toprule
 Regime & Spectral quantity & Verdict & Result \\
@@ -90,13 +91,14 @@ Regime & Spectral quantity & Verdict & Result \\
 $p > 2$, $n \ge 3$ ($A, B > 0$) & $\lambda_1$ and $\sum_{i=1}^{n-1}\lambda_i$ & False for every $p > 2$ & Theorem~\ref{thm:refutation} \\
 $p = 4$ ($k = 2$ in \cite{Lin17}) & $\lambda_1$ and $\lambda_1 + \lambda_2$ & Exact rational SPD witnesses & Proposition~\ref{prop:p4_witnesses} \\
 $0 < p \le 2$, all $n \ge 1$ (op.\ mon.\ $f$) & $\lambda_1$ ($\|A^2 + f(|BA|^2)\|_\infty$) & True (all-$(n,p)$ iff at $p \le 2$) & Theorem~\ref{thm:spec_norm} \\
-$n = 4$, dual-convex non-op.\ mon.\ $\phi$ & $\lambda_1$ over Hermitian $H = H^*$ & False (exact $4\times 4$ witness) & Proposition~\ref{prop:corner1} \\
-All $n \ge 1$, $p = 2$ and $p = -2$ & Full majorization $\succ$ & True (all $a^2 E^{-1} - b^2 E + cI$) & Theorem~\ref{thm:master_xy} \\
+$0 < p \le 2$, $n \ge 1$ ($\lambda_n(P) > \lambda_1(\phi)$) & $\lambda_n$ ($\sum_{i=1}^{n-1}\lambda_i$) & True conditionally & Proposition~\ref{prop:dual_min} \\
+$n = 4$, dual-convex non-op.\ mon.\ $\phi$ & $\lambda_1$ over Hermitian $H$ & False (exact $4\times 4$ witness) & Proposition~\ref{prop:corner1} \\
+All $n \ge 1$, $a^2 E^{-1} - b^2 E + cI$ & Full majorization $\succ$ & True ($p=2$ \cite{LW12}; new $p=-2$) & Theorem~\ref{thm:master_xy} \\
 $n = 3$, all $p > 0$ & Full majorization $\succ$ & True iff $0 < p \le 2$ & Theorem~\ref{thm:n3_exact} \\
 $n \le 2$, all $p > 0$ & Full majorization $\succ$ & True (all non-decreasing $f$) & Theorem~\ref{thm:frobenius} \\
 $\rank(B) \le 1$, all $n \ge 1$, all $p > 0$ & Full majorization $\succ$ & True (single-crossing proof) & Theorem~\ref{thm:rank1} \\
 All $n \ge 1$, all $p > 0$ & $\|A^2 + |BA|^p\|_2$, $\Tr(A^2 f(|BA|))$ & True (all non-decreasing $f$) & Theorem~\ref{thm:frobenius} \\
-$n \ge 4$, $0 < p < 2$, $2 \le k \le n - 1$ & Intermediate Ky Fan sums & Open (supported to $n = 5$) & Open Problem~\ref{prob:open} \\
+$n \ge 4$, $0 < p < 2$, $2 \le k \le n - 1$ & Intermediate sums \& $\lambda_n$ & Open (supported to $n = 5$) & Open Problem~\ref{prob:open} \\
 \bottomrule
 \end{tabular}
 \caption{Complete resolution map for Lin's Conjecture~4.3 across dimension $n$, exponent $p$, rank of $B$, and Ky Fan index $k$.}
@@ -154,6 +156,22 @@ For any Hermitian $H$ and positive definite $E$, cyclicity of the trace yields $
 
 \section{Disproof of Lin's Conjecture for All \texorpdfstring{$p > 2$}{p > 2} and All \texorpdfstring{$n \ge 3$}{n >= 3}}\label{sec:refutation}
 
+We first record the elementary Haynsworth inertia criterion used to obtain rigorous asymptotic eigenvalue comparisons in Theorem~\ref{thm:refutation} without informal perturbation bounds.
+
+\begin{lemma}[Haynsworth inertia separation]\label{lem:schur_inertia}
+Let $M(R) \in \M_3(\R)$ be a family of real symmetric matrices depending on $R > 0$.
+\begin{enumerate}
+\item[(a)] Suppose $M(R) = \begin{pmatrix} \alpha R^2 + a_0 & R b^T + c^T \\ R b + c & D \end{pmatrix}$ with $\alpha > 0$, $a_0 \in \R$, $b, c \in \R^2$, and $D = D^T \in \M_2(\R)$, and set $S_\infty := D - \alpha^{-1} b b^T$. For any fixed $\lambda \in \R$ not an eigenvalue of $S_\infty$, the Schur complement $S_R(\lambda) := D - \lambda I_2 - (\alpha R^2 + a_0 - \lambda)^{-1}(R b + c)(R b + c)^T$ satisfies $\|S_R(\lambda) - (S_\infty - \lambda I_2)\|_\infty \to 0$ as $R \to \infty$. Consequently, for all sufficiently large $R$, $\lambda_3(M(R)) > \lambda$ if $S_\infty - \lambda I_2 > 0$, and $\lambda_3(M(R)) < \lambda$ if $S_\infty - \lambda I_2$ has a strictly negative eigenvalue.
+\item[(b)] Suppose $M(R) = \begin{pmatrix} R^2 I_2 + D_0 + E(R) & g \\ g^T & d_3 \end{pmatrix}$ with $D_0 = D_0^T \in \M_2(\R)$, $g \in \R^2$, $d_3 \in \R$, and $\|E(R)\|_\infty \to 0$ as $R \to \infty$. For any fixed $\mu \in \R$ not an eigenvalue of $D_0$, setting $\lambda(R) := R^2 + \mu$, we have $d_3 - \lambda(R) < 0$ for large $R$, and the Schur complement $T_R := D_0 - \mu I_2 + E(R) - (d_3 - R^2 - \mu)^{-1} g g^T$ satisfies $\|T_R - (D_0 - \mu I_2)\|_\infty \to 0$. Consequently, for all sufficiently large $R$, $\lambda_1(M(R)) < R^2 + \mu$ if $D_0 - \mu I_2 < 0$, and $\lambda_1(M(R)) > R^2 + \mu$ if $D_0 - \mu I_2$ has a strictly positive eigenvalue.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By Haynsworth's inertia additivity formula~\cite[Chapter~1]{Bha97}, if a block symmetric matrix $\begin{pmatrix} X & Y \\ Y^T & Z \end{pmatrix}$ has invertible $X$ (resp.\ invertible $Z$), its inertia equals the sum of the inertias of $X$ and $Z - Y^T X^{-1} Y$ (resp.\ of $Z$ and $X - Y Z^{-1} Y^T$).
+In~(a), for $R$ large enough that $\alpha R^2 + a_0 - \lambda > 0$, the $(1,1)$ block of $M(R) - \lambda I_3$ has inertia $(1, 0, 0)$, so $M(R) - \lambda I_3 > 0$ (i.e.\ $\lambda_3(M(R)) > \lambda$) if and only if $S_R(\lambda) > 0$, and $M(R) - \lambda I_3$ has a negative eigenvalue (i.e.\ $\lambda_3(M(R)) < \lambda$) if and only if $S_R(\lambda)$ does. Since $S_R(\lambda) \to S_\infty - \lambda I_2$ as $R \to \infty$ and $\lambda \notin \sigma(S_\infty)$, the sign of the eigenvalues of $S_R(\lambda)$ matches that of $S_\infty - \lambda I_2$ for all large $R$.
+In~(b), for $R$ large enough that $d_3 - R^2 - \mu < 0$, the $(3,3)$ block of $M(R) - \lambda(R) I_3$ has inertia $(0, 1, 0)$, so $M(R) - \lambda(R) I_3 < 0$ (i.e.\ $\lambda_1(M(R)) < R^2 + \mu$) if and only if $T_R < 0$, and $M(R) - \lambda(R) I_3$ has a positive eigenvalue (i.e.\ $\lambda_1(M(R)) > R^2 + \mu$) if and only if $T_R$ does. Since $T_R \to D_0 - \mu I_2$ and $\mu \notin \sigma(D_0)$, the claim follows.
+\end{proof}
+
 We now disprove Conjecture~\ref{conj:lin} for every real exponent $p > 2$ and every dimension $n \ge 3$. A single explicit triple of orthogonal vectors whose coordinates are linear polynomials in $\theta := 2^{-p} \in (0, 1/4)$ generates two strictly positive definite families: Family~I violates the bottom-eigenvalue (Ky Fan $(n-1)$-sum) inequality, and Family~II violates the top-eigenvalue (spectral-norm) inequality.
 
 \begin{theorem}[Global refutation for all $p > 2$ and all $n \ge 3$]\label{thm:refutation}
@@ -198,51 +216,43 @@ Since $E > 0$ and $\hat{u}, \hat{v}$ are linearly independent, the Cauchy and Sc
 \[
   H_{\mathrm{I}}(R, \epsilon) := R \, \hat{u}\hat{u}^T + c \, \hat{v}\hat{v}^T + \epsilon \, \hat{z}\hat{z}^T.
 \]
-We analyze $P_{\mathrm{I}}(R) := H_{\mathrm{I}}(R, 0) E H_{\mathrm{I}}(R, 0) + K$ and $Q_{\mathrm{I}}(R) := E^{1/2} H_{\mathrm{I}}(R, 0)^2 E^{1/2} + K$ as $R \to \infty$.
+Set $P_{\mathrm{I}}(R) := H_{\mathrm{I}}(R, 0) E H_{\mathrm{I}}(R, 0) + K$ and $Q_{\mathrm{I}}(R) := E^{1/2} H_{\mathrm{I}}(R, 0)^2 E^{1/2} + K$.
 
-In the orthonormal basis $\{\hat{u}, \hat{v}, \hat{z}\}$, $P_{\mathrm{I}}(R)$ takes the block form
+In the orthonormal basis $\{\hat{u}, \hat{v}, \hat{z}\}$, $P_{\mathrm{I}}(R)$ has the exact block form of Lemma~\ref{lem:schur_inertia}(a) with $\alpha = \hat{u}^T E \hat{u} > 0$, $b = c (\hat{u}^T E \hat{v}) e_1$, and $D = K|_{\hat{u}^\perp} + c^2 (\hat{v}^T E \hat{v}) e_1 e_1^T$, where $e_1 = (1, 0)^T$ corresponds to $\hat{v}$. Its limiting Schur complement is
 \[
-  \begin{pmatrix}
-    R^2 (\hat{u}^T E \hat{u}) + O(1) & R c (\hat{u}^T E \hat{v}) e_1^T + O(1) \\
-    R c (\hat{u}^T E \hat{v}) e_1 + O(1) & K|_{\hat{u}^\perp} + c^2 (\hat{v}^T E \hat{v}) e_1 e_1^T
-  \end{pmatrix},
+  P_\perp = K|_{\hat{u}^\perp} + c^2 \left(\hat{v}^T E \hat{v} - \frac{(\hat{u}^T E \hat{v})^2}{\hat{u}^T E \hat{u}}\right) e_1 e_1^T
+  = \diag(\mu_2 + c^2 \gamma_P, \, \mu_1) = \mu_1 I_2.
 \]
-where $e_1 = (1, 0)^T$ corresponds to $\hat{v}$. Let $\lambda = O(1)$ be any bounded eigenvalue of $P_{\mathrm{I}}(R)$; eliminating the first coordinate via Schur complement yields the $2 \times 2$ effective matrix
-\begin{align*}
-  P_\perp + O(R^{-1})
-  &= K|_{\hat{u}^\perp} + c^2 \left(\hat{v}^T E \hat{v} - \frac{(\hat{u}^T E \hat{v})^2}{\hat{u}^T E \hat{u}}\right) e_1 e_1^T + O(R^{-1}) \\
-  &= \diag(\mu_2 + c^2 \gamma_P, \, \mu_1) + O(R^{-1}) = \mu_1 I_2 + O(R^{-1}).
-\end{align*}
-Hence $\lim_{R \to \infty} \lambda_3(P_{\mathrm{I}}(R)) = \mu_1$.
 
 For $Q_{\mathrm{I}}(R)$, since $\hat{u} \perp \hat{v}$, we have $H_{\mathrm{I}}(R, 0)^2 = R^2 \hat{u}\hat{u}^T + c^2 \hat{v}\hat{v}^T$, so
 \[
   Q_{\mathrm{I}}(R) = R^2 (E^{1/2} \hat{u})(E^{1/2} \hat{u})^T + c^2 (E^{1/2} \hat{v})(E^{1/2} \hat{v})^T + K.
 \]
-Set $\tilde{u} := E^{1/2} \hat{u} / \|E^{1/2} \hat{u}\|$. On $\tilde{u}^\perp$, define the unnormalized orthogonal vectors $w_2 := E^{-1/2} z_0$ and $w_1 := E^{1/2} a$, where $a := (u_0^T E u_0) v_0 - (u_0^T E v_0) u_0$. Indeed, $w_2^T E^{1/2} u_0 = z_0^T u_0 = 0$, $w_2^T E^{1/2} v_0 = z_0^T v_0 = 0$, $w_1^T E^{1/2} u_0 = a^T E u_0 = 0$, and $w_1^T w_2 = a^T z_0 = 0$. Setting $\hat{w}_j := w_j / \|w_j\|$, the projection of $E^{1/2} \hat{v}$ onto $\tilde{u}^\perp$ lies along $\hat{w}_1$ with squared norm $\|E^{1/2} \hat{v}\|^2 - \langle E^{1/2} \hat{v}, \tilde{u}\rangle^2 = \gamma_P$. By the same Schur-complement reduction as $R \to \infty$, the two bounded eigenvalues $\lambda_2(Q_{\mathrm{I}}(R)), \lambda_3(Q_{\mathrm{I}}(R))$ converge to those of
+Set $\tilde{u} := E^{1/2} \hat{u} / \|E^{1/2} \hat{u}\|$. On $\tilde{u}^\perp$, define the unnormalized orthogonal vectors $w_2 := E^{-1/2} z_0$ and $w_1 := E^{1/2} a$, where $a := (u_0^T E u_0) v_0 - (u_0^T E v_0) u_0$. Direct calculation gives $u_0^T E u_0 = 3(23\theta^2 + 20\theta + 8)$, $u_0^T E v_0 = 3(\theta^2 + 10\theta + 4)$, and
+\[
+  a = 6(\theta^2 + \theta + 1)\bigl(4(3\theta + 1), \; -(11\theta + 6), \; 2 - \theta\bigr)^T.
+\]
+Moreover, $w_2^T E^{1/2} u_0 = z_0^T u_0 = 0$, $w_2^T E^{1/2} v_0 = z_0^T v_0 = 0$, $w_1^T E^{1/2} u_0 = a^T E u_0 = 0$, and $w_1^T w_2 = a^T z_0 = 0$. Setting $\hat{w}_j := w_j / \|w_j\|$, the projection of $E^{1/2} \hat{v}$ onto $\tilde{u}^\perp$ lies along $\hat{w}_1$ with squared norm $\|E^{1/2} \hat{v}\|^2 - \langle E^{1/2} \hat{v}, \tilde{u}\rangle^2 = \gamma_P$. Thus in the orthonormal basis $\{\tilde{u}, \hat{w}_1, \hat{w}_2\}$, $Q_{\mathrm{I}}(R)$ has the block form of Lemma~\ref{lem:schur_inertia}(a) with limiting Schur complement
 \[
   Q_\perp = K|_{\tilde{u}^\perp} + c^2 \gamma_P \, \hat{w}_1 \hat{w}_1^T = K|_{\tilde{u}^\perp} + (\mu_1 - \mu_2) \, \hat{w}_1 \hat{w}_1^T.
 \]
-In the orthogonal basis $\{w_1, w_2\}$, the scaled shifted determinant $\|w_1\|^2 \|w_2\|^2 \det(Q_\perp - \mu_1 I_2)$ equals $M_{11} M_{22} - M_{12}^2$, where
-\[
-  M_{11} = a^T E (K - \mu_1 I) a + (\mu_1 - \mu_2)(a^T E a), \quad
-  M_{22} = z_0^T E^{-1}(K - \mu_1 I) z_0, \quad
-  M_{12} = a^T (K - \mu_1 I) z_0.
-\]
-Exact polynomial expansion in $\theta$ yields the closed-form factorization
+In the orthogonal basis $\{w_1, w_2\}$, the scaled shifted determinant $\|w_1\|^2 \|w_2\|^2 \det(Q_\perp - \mu_1 I_2)$ equals $M_{11} M_{22} - M_{12}^2$, where direct polynomial substitution yields
+\begin{align*}
+  M_{11} &= a^T E (K - \mu_1 I) a + (\mu_1 - \mu_2)(a^T E a) \\
+         &= 72(\theta - 1)(\theta^2 + \theta + 1)(\theta^2 + 10\theta + 4)(8\theta^3 - 15\theta^2 - 15\theta - 2), \\
+  M_{22} &= z_0^T E^{-1}(K - \mu_1 I) z_0 = \frac{3}{16}(1 - \theta)(2\theta + 3), \\
+  M_{12} &= a^T (K - \mu_1 I) z_0 = 6(1 - \theta)(\theta^2 + \theta + 1)(\theta^2 + 10\theta + 4).
+\end{align*}
+Factoring out $(1 - \theta)^2(\theta^2 + \theta + 1)(\theta^2 + 10\theta + 4)$ from $M_{11} M_{22} - M_{12}^2$ gives the quartic combination $-\frac{27}{2}(2\theta + 3)(8\theta^3 - 15\theta^2 - 15\theta - 2) - 36(\theta^2 + \theta + 1)(\theta^2 + 10\theta + 4) = -\frac{63}{2}(1 - \theta)(1 - 4\theta)(\theta + 2)(2\theta + 1)$, and hence
 \begin{equation}\label{eq:delta_I}
   \Delta_{\mathrm{I}}(\theta) := M_{11} M_{22} - M_{12}^2
   = -\frac{63}{2} (1 - \theta)^3 (1 - 4\theta)(\theta + 2)(2\theta + 1)(\theta^2 + \theta + 1)(\theta^2 + 10\theta + 4).
 \end{equation}
-For every $\theta \in (0, 1/4)$, every factor in parentheses is strictly positive, so $\Delta_{\mathrm{I}}(\theta) < 0$. Thus $\det(Q_\perp - \mu_1 I_2) < 0$, forcing $Q_\perp - \mu_1 I_2$ to have a strictly negative eigenvalue, i.e.,
-\[
-  \lim_{R \to \infty} \lambda_3(Q_{\mathrm{I}}(R)) = \lambda_2(Q_\perp) < \mu_1 = \lim_{R \to \infty} \lambda_3(P_{\mathrm{I}}(R)).
-\]
-Choosing $R > 0$ sufficiently large gives $\lambda_3(Q_{\mathrm{I}}(R)) < \lambda_3(P_{\mathrm{I}}(R))$, and by continuity of eigenvalues, choosing $\epsilon > 0$ sufficiently small yields a strictly positive definite $H = H_{\mathrm{I}}(R, \epsilon) > 0$ with $\lambda_3(Q) < \lambda_3(P)$. By Proposition~\ref{prop:bijection}(b) and Remark~\ref{rem:trace_eq}, the resulting strictly positive definite matrices $A, B \in \M_3(\C)$ satisfy $\lambda_1(A^2 + |BA|^p) + \lambda_2(A^2 + |BA|^p) < \lambda_1(A^2 + |AB|^p) + \lambda_2(A^2 + |AB|^p)$.
+For every $\theta \in (0, 1/4)$, every factor in parentheses is strictly positive, so $\Delta_{\mathrm{I}}(\theta) < 0$. Thus $\det(Q_\perp - \mu_1 I_2) < 0$, so $\lambda_2(Q_\perp) < \mu_1$. Choosing $\lambda_* := \frac{1}{2}(\mu_1 + \lambda_2(Q_\perp))$, we have $P_\perp - \lambda_* I_2 = (\mu_1 - \lambda_*) I_2 > 0$ while $Q_\perp - \lambda_* I_2$ has a strictly negative eigenvalue. Lemma~\ref{lem:schur_inertia}(a) therefore guarantees $\lambda_3(Q_{\mathrm{I}}(R)) < \lambda_* < \lambda_3(P_{\mathrm{I}}(R))$ for all sufficiently large $R$. By continuity of eigenvalues, choosing $\epsilon > 0$ sufficiently small yields a strictly positive definite $H = H_{\mathrm{I}}(R, \epsilon) > 0$ with $\lambda_3(Q) < \lambda_3(P)$. By Proposition~\ref{prop:bijection}(b) and Remark~\ref{rem:trace_eq}, the resulting strictly positive definite matrices $A, B \in \M_3(\C)$ satisfy $\lambda_1(A^2 + |BA|^p) + \lambda_2(A^2 + |BA|^p) < \lambda_1(A^2 + |AB|^p) + \lambda_2(A^2 + |AB|^p)$.
 
 \medskip
 \noindent\textbf{Proof of (b) for $n = 3$ (Family~II).}
-Let $B_0 := \begin{pmatrix} \hat{z} & \hat{v} \end{pmatrix} \in \R^{3 \times 2}$ be the isometry onto $\hat{u}^\perp$, and define the $2 \times 2$ positive definite matrix $C := B_0^T E B_0 > 0$ and the $2 \times 2$ diagonal matrix $D_K := B_0^T K B_0 = \diag(\mu_1, \mu_2)$. Since $C^{1/2} > 0$, the Lyapunov equation
+Let $B_0 := \begin{pmatrix} \hat{z} & \hat{v} \end{pmatrix} \in \R^{3 \times 2}$ be the isometry onto $\hat{u}^\perp$, and define the $2 \times 2$ positive definite matrix $C := B_0^T E B_0 > 0$ and the diagonal matrix $D_K := B_0^T K B_0 = \diag(\mu_1, \mu_2)$. Since $C^{1/2} > 0$, the Lyapunov equation
 \[
   C^{1/2} A_1 + A_1 C^{1/2} = \diag(\mu_1 - \mu_2, 0)
 \]
@@ -250,47 +260,44 @@ admits a unique symmetric solution $A_1 \in \R^{2 \times 2}$. For $R > 0$ large 
 \[
   H_{\mathrm{II}}(R, \epsilon) := B_0 H_2(R) B_0^T + \epsilon \, \hat{u}\hat{u}^T.
 \]
-We analyze $P_{\mathrm{II}}(R) := H_{\mathrm{II}}(R, 0) E H_{\mathrm{II}}(R, 0) + K$ and $Q_{\mathrm{II}}(R) := E^{1/2} H_{\mathrm{II}}(R, 0)^2 E^{1/2} + K$ as $R \to \infty$.
+Set $P_{\mathrm{II}}(R) := H_{\mathrm{II}}(R, 0) E H_{\mathrm{II}}(R, 0) + K$ and $Q_{\mathrm{II}}(R) := E^{1/2} H_{\mathrm{II}}(R, 0)^2 E^{1/2} + K$.
 
 For $P_{\mathrm{II}}(R)$, expanding $H_2(R) C H_2(R)$ gives
 \[
   H_2(R) C H_2(R) = R^2 I_2 - \bigl(C^{1/2} A_1 + A_1 C^{1/2}\bigr) + R^{-2} A_1 C A_1
-  = R^2 I_2 - \diag(\mu_1 - \mu_2, 0) + O(R^{-2}).
+  = R^2 I_2 - \diag(\mu_1 - \mu_2, 0) + R^{-2} A_1 C A_1.
 \]
-In the orthonormal basis $\{\hat{z}, \hat{v}, \hat{u}\}$, the upper-left $2 \times 2$ block of $P_{\mathrm{II}}(R)$ is $R^2 I_2 + D_K - \diag(\mu_1 - \mu_2, 0) + O(R^{-2}) = (R^2 + \mu_2) I_2 + O(R^{-2})$, while the remaining entries are $O(1)$ (coming solely from $K$). Because the gap between the top $2 \times 2$ block and the $(3,3)$ entry is $R^2 + O(1)$, Schur-complement reduction yields
-\[
-  \lambda_1(P_{\mathrm{II}}(R)) - R^2 = \mu_2 + O(R^{-2}).
-\]
+In the orthonormal basis $\{\hat{z}, \hat{v}, \hat{u}\}$, $P_{\mathrm{II}}(R)$ has the exact block form of Lemma~\ref{lem:schur_inertia}(b) with $D_0 = D_K - \diag(\mu_1 - \mu_2, 0) = \mu_2 I_2$ and $E(R) = R^{-2} A_1 C A_1 \to 0$.
 
 For $Q_{\mathrm{II}}(R)$, define $B_Q := E^{1/2} B_0 C^{-1/2} \in \R^{3 \times 2}$. Then $B_Q^T B_Q = C^{-1/2} (B_0^T E B_0) C^{-1/2} = I_2$ and $B_Q^T (E^{-1/2} \hat{u}) = C^{-1/2} B_0^T \hat{u} = 0$, so the columns of $B_Q$ form an orthonormal basis of $\tilde{w}^\perp$, with $\tilde{w} := E^{-1/2} \hat{u} / \|E^{-1/2} \hat{u}\|$. Since $E^{1/2} B_0 = B_Q C^{1/2}$, we obtain
 \begin{align*}
   B_Q^T \bigl(E^{1/2} H_{\mathrm{II}}(R, 0)^2 E^{1/2}\bigr) B_Q
   &= C^{1/2} H_2(R)^2 C^{1/2} \\
   &= R^2 I_2 - \bigl(A_1 C^{1/2} + C^{1/2} A_1\bigr) + R^{-2} C^{1/2} A_1^2 C^{1/2} \\
-  &= R^2 I_2 - \diag(\mu_1 - \mu_2, 0) + O(R^{-2}).
+  &= R^2 I_2 - \diag(\mu_1 - \mu_2, 0) + R^{-2} C^{1/2} A_1^2 C^{1/2}.
 \end{align*}
-The exact Lyapunov expression $C^{1/2} A_1 + A_1 C^{1/2}$ reappears identically. Since the entries of $Q_{\mathrm{II}}(R)$ coupling $\tilde{w}^\perp$ to $\tilde{w}$ come solely from $K$ and are $O(1)$, Schur-complement reduction onto $\tilde{w}^\perp$ gives
+Thus, in the orthonormal basis formed by $B_Q$ and $\tilde{w}$, $Q_{\mathrm{II}}(R)$ also has the exact block form of Lemma~\ref{lem:schur_inertia}(b) with $D_0 = B_Q^T K B_Q - \diag(\mu_1 - \mu_2, 0) = M + \mu_2 I_2$, where
 \[
-  \lim_{R \to \infty} \bigl(\lambda_1(Q_{\mathrm{II}}(R)) - (R^2 + \mu_2)\bigr) = \lambda_1(M),
+  M := B_Q^T K B_Q - D_K = C^{-1/2} F C^{-1/2} - D_K, \qquad F := B_0^T E K B_0.
 \]
-where $M := B_Q^T K B_Q - D_K = C^{-1/2} (B_0^T E K B_0) C^{-1/2} - D_K$ and we used $D_K = \diag(\mu_1 - \mu_2, 0) + \mu_2 I_2$.
 
-We compute $\det(M)$ in closed form. Let $\tau := \Tr(C) > 0$ and $\delta := \det(C) = \frac{2(8\theta^2 + 20\theta + 23)}{\theta^2 + \theta + 1} > 0$. By the $2 \times 2$ square-root identity $C^{1/2} = (C + \sqrt{\delta} I_2) / \sqrt{\tau + 2\sqrt{\delta}}$, we have $C^{-1/2} = (\adj(C) + \sqrt{\delta} I_2) / (\sqrt{\delta}\sqrt{\tau + 2\sqrt{\delta}})$. Writing $F := B_0^T E K B_0$, expanding $\det(M) = \det(F)/\delta + \det(D_K) - \Tr(\adj(D_K) C^{-1/2} F C^{-1/2})$ and clearing the positive denominator $\delta(\tau + 2\sqrt{\delta})$ gives
+Setting $s := \|z_0\|\|v_0\| = \sqrt{6(\theta^2 + \theta + 1)}$, the entries of $C$ and $F$ are explicitly
+\[
+  C = \begin{pmatrix} 7 & \dfrac{3(4 - \theta)}{s} \\[6pt] \dfrac{3(4 - \theta)}{s} & \dfrac{5\theta^2 + 8\theta + 20}{2(\theta^2 + \theta + 1)} \end{pmatrix}, \qquad
+  F = \begin{pmatrix} \dfrac{16\theta^2 + 4\theta + 1}{3} & \dfrac{3\theta(4\theta - 1)}{s} \\[6pt] \dfrac{3\theta(4\theta - 1)}{s} & \dfrac{\theta(4\theta^2 + 25\theta + 4)}{2(\theta^2 + \theta + 1)} \end{pmatrix},
+\]
+with $\tau := \Tr(C) = \frac{19\theta^2 + 22\theta + 34}{2(\theta^2 + \theta + 1)} > 0$ and $\delta := \det(C) = \frac{2(8\theta^2 + 20\theta + 23)}{\theta^2 + \theta + 1} > 0$. By the $2 \times 2$ square-root identity $C^{-1/2} = (\adj(C) + \sqrt{\delta} I_2) / (\sqrt{\delta}\sqrt{\tau + 2\sqrt{\delta}})$, expanding $\det(M) = \det(F)/\delta + \det(D_K) - \Tr(\adj(D_K) C^{-1/2} F C^{-1/2})$ and clearing the positive denominator $\delta(\tau + 2\sqrt{\delta})$ gives
 \begin{align*}
   \delta(\tau + 2\sqrt{\delta}) \det(M)
   &= (\det(F) + \delta \det(D_K))(\tau + 2\sqrt{\delta}) \\
   &\quad - \Tr\bigl((\adj(C) + \sqrt{\delta} I_2) \adj(D_K) (\adj(C) + \sqrt{\delta} I_2) F\bigr).
 \end{align*}
-Remarkably, the coefficient of $\sqrt{\delta}$ vanishes identically in $\theta$, and the rational part factors completely as
+The coefficient of $\sqrt{\delta}$, namely $2(\det(F) + \delta \det(D_K)) - \Tr((\adj(C)\adj(D_K) + \adj(D_K)\adj(C)) F)$, vanishes identically in $\theta$, while the rational part factors completely as
 \begin{equation}\label{eq:delta_II}
   \Delta_{\mathrm{II}}(\theta) := \delta(\tau + 2\sqrt{\delta}) \det(M)
   = -\frac{(4 - \theta)(1 - \theta)^4 (\theta + 2)^2 (2\theta + 1)^2 (1 - 4\theta)}{6(\theta^2 + \theta + 1)^3}.
 \end{equation}
-For every $\theta \in (0, 1/4)$, every factor in the fraction is strictly positive, so $\Delta_{\mathrm{II}}(\theta) < 0$ and hence $\det(M) < 0$. Therefore $\lambda_1(M) > 0$, which implies
-\[
-  \lim_{R \to \infty} \bigl(\lambda_1(Q_{\mathrm{II}}(R)) - \lambda_1(P_{\mathrm{II}}(R))\bigr) = \lambda_1(M) > 0.
-\]
-Choosing $R$ sufficiently large and $\epsilon > 0$ sufficiently small yields a strictly positive definite $H = H_{\mathrm{II}}(R, \epsilon) > 0$ with $\lambda_1(Q) > \lambda_1(P)$, and Proposition~\ref{prop:bijection}(b) produces strictly positive definite $A, B \in \M_3(\C)$ with $\|A^2 + |BA|^p\|_\infty < \|A^2 + |AB|^p\|_\infty$.
+For every $\theta \in (0, 1/4)$, every factor in the fraction is strictly positive, so $\Delta_{\mathrm{II}}(\theta) < 0$ and hence $\det(M) < 0$, which forces $\lambda_1(M) > 0$. Setting $\mu_* := \mu_2 + \frac{1}{2}\lambda_1(M)$, we have $\mu_2 I_2 - \mu_* I_2 < 0$ while $(M + \mu_2 I_2) - \mu_* I_2 = M - \frac{1}{2}\lambda_1(M) I_2$ has strictly positive top eigenvalue $\frac{1}{2}\lambda_1(M) > 0$. Lemma~\ref{lem:schur_inertia}(b) therefore gives $\lambda_1(P_{\mathrm{II}}(R)) < R^2 + \mu_* < \lambda_1(Q_{\mathrm{II}}(R))$ for all sufficiently large $R$. Choosing $\epsilon > 0$ sufficiently small preserves $\lambda_1(P) < \lambda_1(Q)$ for strictly positive definite $H = H_{\mathrm{II}}(R, \epsilon) > 0$, and Proposition~\ref{prop:bijection}(b) produces strictly positive definite $A, B \in \M_3(\C)$ with $\|A^2 + |BA|^p\|_\infty < \|A^2 + |AB|^p\|_\infty$.
 
 \medskip
 \noindent\textbf{Extension to arbitrary $n \ge 3$.}
@@ -305,29 +312,31 @@ Let $p = 4$ ($k = 2$ in the $p = 2k$ claim of~\cite[Section~4]{Lin17}), $E = \di
   H_{\mathrm{II}} := \frac{1}{10} \begin{pmatrix} 3 & 3 & 2 \\ 3 & 9 & -1 \\ 2 & -1 & 4 \end{pmatrix}, \qquad
   w_{\mathrm{II}} := \begin{pmatrix} -2 \\ -17 \\ 11 \end{pmatrix}, \qquad \tau := \frac{83}{20},
 \]
-the matrices $P_{\mathrm{II}} = H_{\mathrm{II}} E H_{\mathrm{II}} + K$ and $Q_{\mathrm{II}} = E^{1/2} H_{\mathrm{II}}^2 E^{1/2} + K$ satisfy $H_{\mathrm{II}} > 0$, $\tau I - P_{\mathrm{II}} > 0$ (verified by positive leading principal minors in $\Q$), and $w_{\mathrm{II}}^T Q_{\mathrm{II}} w_{\mathrm{II}} / w_{\mathrm{II}}^T w_{\mathrm{II}} > \tau$. Hence $\lambda_1(P_{\mathrm{II}}) < \frac{83}{20} < \lambda_1(Q_{\mathrm{II}})$, and the positive definite pair $A = (H_{\mathrm{II}} E H_{\mathrm{II}})^{1/2}, B = A^{-1} H_{\mathrm{II}} A^{-1}$ satisfies $\|A^2 + |BA|^4\|_\infty < \|A^2 + |AB|^4\|_\infty$ (with gap $\lambda_1(Q_{\mathrm{II}}) - \lambda_1(P_{\mathrm{II}}) \approx 3.7084 \times 10^{-3}$).
+the leading principal minors of $H_{\mathrm{II}}$ are $\bigl(\frac{3}{10}, \frac{9}{50}, \frac{21}{1000}\bigr) > 0$, those of $\tau I - P_{\mathrm{II}}$ (where $P_{\mathrm{II}} = H_{\mathrm{II}} E H_{\mathrm{II}} + K$) are $\bigl(\frac{103}{50}, \frac{10167}{20000}, \frac{722913}{128000000}\bigr) > 0$, and for $Q_{\mathrm{II}} = E^{1/2} H_{\mathrm{II}}^2 E^{1/2} + K$ the Rayleigh quotient is $w_{\mathrm{II}}^T Q_{\mathrm{II}} w_{\mathrm{II}} / \|w_{\mathrm{II}}\|^2 = \frac{3665611}{883200} > \frac{83}{20} = \frac{3665280}{883200}$. Hence $\lambda_1(P_{\mathrm{II}}) < \frac{83}{20} < \lambda_1(Q_{\mathrm{II}})$, and the positive definite pair $A = (H_{\mathrm{II}} E H_{\mathrm{II}})^{1/2}, B = A^{-1} H_{\mathrm{II}} A^{-1}$ satisfies $\|A^2 + |BA|^4\|_\infty < \|A^2 + |AB|^4\|_\infty$ (with gap $\approx 3.7084 \times 10^{-3}$).
 \item[(b)] With the strictly positive definite matrix
 \[
   H_{\mathrm{I}} := \frac{1}{20} \begin{pmatrix} 27 & -12 & -14 \\ -12 & 8 & 5 \\ -14 & 5 & 10 \end{pmatrix}, \qquad
   w_{\mathrm{I}} := \begin{pmatrix} -2 \\ -19 \\ 7 \end{pmatrix}, \qquad \sigma := \frac{27}{100},
 \]
-the matrices $P_{\mathrm{I}} = H_{\mathrm{I}} E H_{\mathrm{I}} + K$ and $Q_{\mathrm{I}} = E^{1/2} H_{\mathrm{I}}^2 E^{1/2} + K$ satisfy $H_{\mathrm{I}} > 0$, $P_{\mathrm{I}} - \sigma I > 0$, and $w_{\mathrm{I}}^T Q_{\mathrm{I}} w_{\mathrm{I}} / w_{\mathrm{I}}^T w_{\mathrm{I}} < \sigma$. Hence $\lambda_3(Q_{\mathrm{I}}) < \frac{27}{100} < \lambda_3(P_{\mathrm{I}})$, so $\lambda_1(P_{\mathrm{I}}) + \lambda_2(P_{\mathrm{I}}) < \lambda_1(Q_{\mathrm{I}}) + \lambda_2(Q_{\mathrm{I}})$ (with gap $\lambda_3(P_{\mathrm{I}}) - \lambda_3(Q_{\mathrm{I}}) \approx 6.6882 \times 10^{-3}$).
+the leading principal minors of $H_{\mathrm{I}}$ are $\bigl(\frac{27}{20}, \frac{9}{50}, \frac{157}{8000}\bigr) > 0$, those of $P_{\mathrm{I}} - \sigma I$ (where $P_{\mathrm{I}} = H_{\mathrm{I}} E H_{\mathrm{I}} + K$) are $\bigl(\frac{4733}{400}, \frac{51977}{160000}, \frac{1758637}{204800000}\bigr) > 0$, and for $Q_{\mathrm{I}} = E^{1/2} H_{\mathrm{I}}^2 E^{1/2} + K$ the Rayleigh quotient is $w_{\mathrm{I}}^T Q_{\mathrm{I}} w_{\mathrm{I}} / \|w_{\mathrm{I}}\|^2 = \frac{78801}{294400} < \frac{27}{100} = \frac{79488}{294400}$. Hence $\lambda_3(Q_{\mathrm{I}}) < \frac{27}{100} < \lambda_3(P_{\mathrm{I}})$, so $\lambda_1(P_{\mathrm{I}}) + \lambda_2(P_{\mathrm{I}}) < \lambda_1(Q_{\mathrm{I}}) + \lambda_2(Q_{\mathrm{I}})$ (with gap $\approx 6.6882 \times 10^{-3}$).
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}
-All leading principal minors of $H_{\mathrm{II}}$, $\tau I - P_{\mathrm{II}}$, $H_{\mathrm{I}}$, and $P_{\mathrm{I}} - \sigma I$, together with the rational Rayleigh quotients and trace equalities, are finite exact arithmetic identities over $\Q$ (verified both in exact rational arithmetic in \texttt{verify/verify\_zero\_float.py} and in Lean~4.36.0 in \texttt{lean/LinConj43.lean}). By Sylvester's criterion and the Courant and Fischer variational principle, $\tau I - P_{\mathrm{II}} > 0$ implies $\lambda_1(P_{\mathrm{II}}) < \tau < w_{\mathrm{II}}^T Q_{\mathrm{II}} w_{\mathrm{II}} / \|w_{\mathrm{II}}\|^2 \le \lambda_1(Q_{\mathrm{II}})$, and $P_{\mathrm{I}} - \sigma I > 0$ implies $\lambda_3(Q_{\mathrm{I}}) \le w_{\mathrm{I}}^T Q_{\mathrm{I}} w_{\mathrm{I}} / \|w_{\mathrm{I}}\|^2 < \sigma < \lambda_3(P_{\mathrm{I}})$. Applying Proposition~\ref{prop:bijection}(b) yields strictly positive definite $A, B \in \M_3(\C)$ refuting the $p = 4$ case of Conjecture~\ref{conj:lin}.
+Each stated minor and Rayleigh quotient is a direct finite rational calculation (also checked in exact rational arithmetic in \texttt{verify/verify\_zero\_float.py} and in Lean~4.36.0 in \texttt{lean/LinConj43.lean}). By Sylvester's criterion and the Courant and Fischer variational principle, $\tau I - P_{\mathrm{II}} > 0$ implies $\lambda_1(P_{\mathrm{II}}) < \tau < w_{\mathrm{II}}^T Q_{\mathrm{II}} w_{\mathrm{II}} / \|w_{\mathrm{II}}\|^2 \le \lambda_1(Q_{\mathrm{II}})$, and $P_{\mathrm{I}} - \sigma I > 0$ implies $\lambda_3(Q_{\mathrm{I}}) \le w_{\mathrm{I}}^T Q_{\mathrm{I}} w_{\mathrm{I}} / \|w_{\mathrm{I}}\|^2 < \sigma < \lambda_3(P_{\mathrm{I}})$. Applying Proposition~\ref{prop:bijection}(b) yields strictly positive definite $A, B \in \M_3(\C)$ refuting the $p = 4$ case of Conjecture~\ref{conj:lin}.
 \end{proof}
 
 \section{Complete Resolution of the Spectral-Norm Case via Hansen's Inequality and Pick Functions}\label{sec:spec_norm}
 
-We now show that the exponent $p = 2$ in Theorem~\ref{thm:refutation}(b) is sharp in \emph{every} dimension $n \ge 1$: for all $0 < p \le 2$, and more generally for every operator monotone function $f \colon (0, \infty) \to \R$, the top-eigenvalue inequality holds for all $n \ge 1$ and all Hermitian $H$. We recall that a function $g \colon (0, \infty) \to \R$ is \emph{operator monotone} if $0 < X \le Y$ implies $g(X) \le g(Y)$ for Hermitian matrices of every size; we call $\phi$ \emph{operator-decreasing} if $-\phi$ is operator monotone. By L\"owner's theorem~\cite[Chapter~V]{Bha97}, $g$ is operator monotone on $(0, \infty)$ if and only if it extends analytically to a Pick (Herglotz) function $g \colon \C_+ \to \overline{\C_+}$ on the open upper half-plane $\C_+ := \{z \in \C : \im z > 0\}$ with integral representation
+We now show that the exponent $p = 2$ in Theorem~\ref{thm:refutation}(b) is sharp in \emph{every} dimension $n \ge 1$: for all $0 < p \le 2$, and more generally for every operator monotone function $f$, the top-eigenvalue inequality holds for all $n \ge 1$ and all Hermitian $H$. We recall that $g \colon (0, \infty) \to \R$ is \emph{operator monotone} if $0 < X \le Y$ implies $g(X) \le g(Y)$ for Hermitian matrices of every size; we call $\phi$ \emph{operator-decreasing} if $-\phi$ is operator monotone. By L\"owner's theorem~\cite[Chapter~V]{Bha97}, $g$ is operator monotone on $(0, \infty)$ if and only if it extends analytically to a Pick (Herglotz) function $g \colon \C_+ \to \overline{\C_+}$ on the open upper half-plane $\C_+ := \{z \in \C : \im z > 0\}$ with integral representation
 \begin{equation}\label{eq:loewner_rep}
   g(z) = c + \beta z + \int_{[0, \infty)} \left(\frac{t}{1 + t^2} - \frac{1}{z + t}\right) d\mu(t), \qquad c \in \R,\; \beta \ge 0,\; \mu \ge 0,
 \end{equation}
 where $\int_{[0, \infty)} (1 + t^2)^{-1}\, d\mu(t) < \infty$. Note also that $f(s) = \phi(1/s)$ is operator monotone on $(0, \infty)$ if and only if $\phi(e) = f(1/e)$ is operator-decreasing on $(0, \infty)$ (since matrix inversion reverses the L\"owner order).
 
-\begin{lemma}[Pick-function inversion lemma]\label{lem:pick_inv}
+The following inversion lemma adapts to arbitrary shifted real-valued operator monotone functions (which may change sign on $(0, \infty)$) the classical result of Ando and Uchiyama~\cite{Uch10} that the inverse of $e \mapsto e h(e)$ is operator monotone when $h \ge 0$ is operator monotone.
+
+\begin{lemma}[Shifted Pick-function inversion lemma]\label{lem:pick_inv}
 Let $g \colon (0, \infty) \to \R$ be operator monotone, and let $\lambda \in \R$ satisfy $\lambda + \sup_{e > 0} g(e) > 0$. Set $e_0 := \inf\{e > 0 : \lambda + g(e) > 0\} \ge 0$. Then $x(e) := e(\lambda + g(e))$ maps $(e_0, \infty)$ strictly increasingly and bijectively onto $(0, \infty)$, and its inverse $y \colon (0, \infty) \to (e_0, \infty)$ extends continuously to an operator monotone function $y \colon [0, \infty) \to [e_0, \infty)$.
 \end{lemma}
 
@@ -353,7 +362,7 @@ This accounts for $(m - 1) + 1 + 1 + 1 = m + 2$ distinct real roots of the degre
 
 Now perturb $w = x + i \varepsilon$ with $\varepsilon > 0$ small. By the implicit function theorem, $z_r'(x) = 1 / h_m'(z_r(x))$, so the root $y_m(x + i\varepsilon)$ moves into $\C_+$ while all $m + 1$ remaining roots $z_r(x + i\varepsilon)$ move into $\C_-$. Furthermore, for any $w \in \C_+$, no root of $P_w(z) = 0$ can lie on $\R$, because $h_m(z) \in \R \cup \{\infty\}$ for all $z \in \R$. Since $\C_+$ is connected and the roots depend continuously on $w$ (the leading coefficient $\beta_m > 0$ is independent of $w$), the number of roots in $\C_+$ is constant on $\C_+$ and therefore equals $1$ for every $w \in \C_+$. Thus the unique root $y_m(w) \in \C_+$ is single-valued and holomorphic on $\C_+$ with $\im y_m(w) > 0$, extending $y_m(x)$ on $(0, \infty)$. By L\"owner's theorem, $y_m$ is operator monotone on $(0, \infty)$.
 
-Finally, for any general operator monotone $g$ represented by~\eqref{eq:loewner_rep}, approximate $\beta$ by $\beta_m = \beta + 1/m > 0$ and approximate $\mu$ on $[0, \infty)$ by finite positive discrete measures supported on $(0, \infty)$ so that $g_m(e) \to g(e)$ pointwise on $(0, \infty)$ (approximating any atom at $t = 0$ by mass at $t_1 = 1/m$ and truncating and discretizing the integral on $(0, m]$). Then $h_m(e) \to x(e)$ pointwise on $(e_0, \infty)$, and by strict monotonicity of $x$ on $(e_0, \infty)$ it follows that $y_m(x) \to y(x)$ pointwise on $(0, \infty)$. Since the cone of operator monotone functions on $(0, \infty)$ is closed under pointwise convergence, $y$ is operator monotone on $(0, \infty)$ and hence on $[0, \infty)$.
+Finally, for any general operator monotone $g$ represented by~\eqref{eq:loewner_rep}, set $\beta_m := \beta + 1/m > 0$, replace the measure $\mu$ on $[0, \infty)$ by a finite positive discrete measure $\mu_m$ supported on $(0, m]$ (shifting any atom at $0$ to $t_1 = 1/m$ and taking Riemann sums on $(0, m]$ with mesh $1/m$), and define $g_m(e) := c + \beta_m e + \int_{(0, m]} \bigl(\frac{t}{1+t^2} - \frac{1}{e+t}\bigr) d\mu_m(t)$. By dominated convergence against $(1 + t^2)^{-1}\, d\mu(t)$ on $(0, \infty)$, $g_m(e) \to g(e)$ and hence $h_m(e) = e(\lambda + g_m(e)) \to x(e)$ pointwise for every $e > 0$. To verify that $y_m(x) \to y(x)$ pointwise on $(0, \infty)$, fix any $x > 0$ and any $\eta \in (0, y(x) - e_0)$, and set $e_- := y(x) - \eta > e_0$ and $e_+ := y(x) + \eta$. Because $x(\cdot)$ is strictly increasing on $(e_0, \infty)$ with $\lambda + g(e_-) > 0$, we have $0 < x(e_-) < x < x(e_+)$. Since $g_m(e_-) \to g(e_-)$ and $h_m(e_\pm) \to x(e_\pm)$, for all sufficiently large $m$ we have $\lambda + g_m(e_-) > 0$ (hence $e_{0,m} < e_-$) and $h_m(e_-) < x < h_m(e_+)$. Strict monotonicity of $h_m$ on $(e_{0,m}, \infty)$ then forces $e_- < y_m(x) < e_+$, i.e., $|y_m(x) - y(x)| < \eta$. Thus $y_m \to y$ pointwise on $(0, \infty)$. Since the cone of operator monotone functions on $(0, \infty)$ is closed under pointwise convergence, $y$ is operator monotone on $(0, \infty)$ and hence on $[0, \infty)$.
 \end{proof}
 
 \begin{theorem}[Spectral-norm inequality for all operator-decreasing functions and all $n \ge 1$]\label{thm:spec_norm}
@@ -386,19 +395,19 @@ Therefore $(D E^{1/2} H)(D E^{1/2} H)^* = D E^{1/2} H^2 E^{1/2} D \le I$, which 
 \end{proof}
 
 \begin{corollary}[Complete all-$(n, p)$ resolution of the spectral-norm case]\label{cor:spec_norm_AB}
-Let $A, B \in \M_n(\C)$ be positive semidefinite matrices.
+Let $n \ge 1$.
 \begin{enumerate}
-\item[(a)] For every $n \ge 1$ and every operator monotone function $f \colon [0, \infty) \to \R$,
+\item[(a)] For all positive definite $A, B \in \M_n(\C)$ and every operator monotone function $f \colon (0, \infty) \to \R$,
 \[
   \lambda_1\bigl(A^2 + f(|BA|^2)\bigr) \ge \lambda_1\bigl(A^2 + f(|AB|^2)\bigr).
 \]
-In particular, $\|A^2 + |BA|^p\|_\infty \ge \|A^2 + |AB|^p\|_\infty$ holds for all $n \ge 1$ and all $0 < p \le 2$.
+If $f \colon [0, \infty) \to \R$ is operator monotone and continuous at $0$ (in particular $f(s) = s^{p/2}$ for $0 < p \le 2$), then the same inequality holds for all positive semidefinite $A, B \in \M_n(\C)$; thus $\|A^2 + |BA|^p\|_\infty \ge \|A^2 + |AB|^p\|_\infty$ for all $n \ge 1$ and all $0 < p \le 2$.
 \item[(b)] For every $n \ge 3$, the inequality $\|A^2 + |BA|^p\|_\infty \ge \|A^2 + |AB|^p\|_\infty$ holds for all positive semidefinite $A, B \in \M_n(\C)$ if and only if $0 < p \le 2$.
 \end{enumerate}
 \end{corollary}
 
 \begin{proof}
-(a) For positive definite $A, B > 0$, apply Proposition~\ref{prop:bijection}(a) and Theorem~\ref{thm:spec_norm} with $\phi(e) = f(1/e)$, which is operator-decreasing because $f$ is operator monotone on $(0, \infty)$ (for $f(s) = s^{p/2}$, $0 < p \le 2$, L\"owner's theorem ensures operator monotonicity). The general positive semidefinite case follows by replacing $A, B$ with $A + \varepsilon I, B + \varepsilon I$ and letting $\varepsilon \to 0^+$. Part~(b) combines part~(a) with Theorem~\ref{thm:refutation}(b).
+(a) For positive definite $A, B > 0$, apply Proposition~\ref{prop:bijection}(a) and Theorem~\ref{thm:spec_norm} with $\phi(e) = f(1/e)$, which is operator-decreasing because $f$ is operator monotone on $(0, \infty)$. When $f$ is continuous at $0$, the positive semidefinite case follows by replacing $A, B$ with $A + \varepsilon I, B + \varepsilon I$ and letting $\varepsilon \to 0^+$. Part~(b) combines part~(a) with Theorem~\ref{thm:refutation}(b).
 \end{proof}
 
 \begin{proposition}[Dual minimum-eigenvalue inequality above $\max \phi(E)$]\label{prop:dual_min}
@@ -416,16 +425,17 @@ Fix any $\lambda$ with $\lambda_1(\phi(E)) < \lambda < \lambda_n(P)$. Then $\wid
 With $y$ from Lemma~\ref{lem:pick_inv}, define $\widetilde{y}(s) := 1 / y(1/s)$ for $s > 0$. Since matrix inversion reverses the L\"owner order, $\widetilde{y}$ is operator monotone on $(0, \infty)$ (extending continuously to $[0, \infty)$ with $\widetilde{y}(0) \ge 0$), and $\widetilde{y}(\widetilde{X}) = y(X)^{-1} = E^{-1} = \widetilde{E}$. By Hansen's inequality, $\widetilde{K} \widetilde{E} \widetilde{K}^* \le \widetilde{y}(\widetilde{K} \widetilde{X} \widetilde{K}^*) \le \widetilde{E}$, hence $\|\widetilde{D} \widetilde{E}^{1/2} \widetilde{H}\|_\infty = \|\widetilde{E}^{1/2} \widetilde{K}^* \widetilde{E}^{-1/2}\|_\infty \le 1$, which is equivalent to $E^{1/2} H^2 E^{1/2} \ge \widetilde{D}^2$, i.e., $Q \ge \lambda I$. Letting $\lambda \uparrow \lambda_n(P)$ completes the proof.
 \end{proof}
 
-In dimension $n = 3$, Theorem~\ref{thm:n3_exact} below shows that~\eqref{eq:HE_form} over Hermitian $H$ is governed solely by the scalar dual-convexity inequalities~\eqref{eq:n3_iff}. The next proposition shows that in dimension $n = 4$, scalar dual-convexity on every triple is strictly insufficient even for the top eigenvalue $\lambda_1$, demonstrating the genuine necessity of matrix-level operator monotonicity in Theorem~\ref{thm:spec_norm}.
+In dimension $n = 3$, Theorem~\ref{thm:n3_exact}(b) below shows that~\eqref{eq:HE_form} over Hermitian $H$ is governed solely by the scalar dual-convexity inequalities~\eqref{eq:n3_iff}. The next proposition shows that in dimension $n = 4$, scalar dual-convexity on every triple is strictly insufficient even for the top eigenvalue $\lambda_1$, demonstrating the genuine necessity of matrix-level operator monotonicity in Theorem~\ref{thm:spec_norm}.
 
 \begin{proposition}[Insufficiency of scalar dual-convexity in dimension $n = 4$]\label{prop:corner1}
 Let $E_4 := \diag(1, 16, 256, 4096)$, $E_4^{1/2} = \diag(1, 4, 16, 64)$, and $K_4 := \diag(270, 255, 15, 0)$. Then:
 \begin{enumerate}
 \item[(a)] Every three-point subset $\{i < j < m\} \subset \{1, 2, 3, 4\}$ satisfies the sharp $n = 3$ dual-convexity inequalities
 \[
-  \frac{e_j - e_i}{e_m - e_j} \le \frac{k_i - k_j}{k_j - k_m} \le \frac{e_i^{-1} - e_j^{-1}}{e_j^{-1} - e_m^{-1}}.
+  \frac{e_j - e_i}{e_m - e_j} \le \frac{k_i - k_j}{k_j - k_m} \le \frac{e_i^{-1} - e_j^{-1}}{e_j^{-1} - e_m^{-1}},
 \]
-\item[(b)] Nevertheless, for the real symmetric matrix
+yet no operator-decreasing function $\phi \colon (0, \infty) \to \R$ interpolates $\phi(e_i) = k_i$.
+\item[(b)] For the real symmetric matrix
 \[
   H_4 := \frac{1}{20} \begin{pmatrix}
     -5 & 70 & 0 & 0 \\
@@ -434,13 +444,13 @@ Let $E_4 := \diag(1, 16, 256, 4096)$, $E_4^{1/2} = \diag(1, 4, 16, 64)$, and $K_
     0 & 1 & -6 & -2
   \end{pmatrix}, \qquad w_4 := \begin{pmatrix} -1 \\ 17 \\ 2 \\ 10 \end{pmatrix}, \qquad \tau_4 := 503,
 \]
-the matrices $P_4 = H_4 E_4 H_4 + K_4$ and $Q_4 = E_4^{1/2} H_4^2 E_4^{1/2} + K_4$ satisfy $\tau_4 I - P_4 > 0$ and $w_4^T Q_4 w_4 / w_4^T w_4 > \tau_4$, so $\lambda_1(P_4) < 503 < \lambda_1(Q_4)$ (numerically $\lambda_1(P_4) \approx 501.9094 < 504.9803 \approx \lambda_1(Q_4)$).
+the matrices $P_4 = H_4 E_4 H_4 + K_4$ and $Q_4 = E_4^{1/2} H_4^2 E_4^{1/2} + K_4$ satisfy $\tau_4 I - P_4 > 0$ (leading principal minors $\frac{591}{16}, \frac{10221}{16}, \frac{42984223}{1250}, \frac{57771485749}{31250} > 0$) and $w_4^T Q_4 w_4 / \|w_4\|^2 = \frac{79570317}{157600} > 503 = \frac{79272800}{157600}$, so $\lambda_1(P_4) < 503 < \lambda_1(Q_4)$ (numerically $\lambda_1(P_4) \approx 501.9094 < 504.9803 \approx \lambda_1(Q_4)$).
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}
-(a) The four triples $(1,2,3)$, $(2,3,4)$, $(1,2,4)$, $(1,3,4)$ have ratios $(k_i - k_j)/(k_j - k_m)$ equal to $1/16$, $16$, $1/17$, and $17$, lying respectively in the intervals $[1/16, 16]$, $[1/16, 16]$, $[1/272, 256/17]$, and $[17/256, 272]$.
-(b) All four leading principal minors of $400(\tau_4 I - P_4)$ are strictly positive integers, and $w_4^T (400 Q_4) w_4 > 400 \tau_4 \|w_4\|^2$ (verified in exact arithmetic in \texttt{verify/verify\_zero\_float.py} and in Lean~4.36.0 in \texttt{lean/LinConj43.lean}).
+(a) The four triples $(1,2,3)$, $(2,3,4)$, $(1,2,4)$, $(1,3,4)$ have ratios $(k_i - k_j)/(k_j - k_m)$ equal to $1/16$, $16$, $1/17$, and $17$, lying respectively in the intervals $[1/16, 16]$, $[1/16, 16]$, $[1/272, 256/17]$, and $[17/256, 272]$. On the other hand, if $g = -\phi$ were operator monotone on $(0, \infty)$ with $g(e_i) = -k_i$, then $g$ is concave on $(0, \infty)$ and satisfies $(g(16) - g(1))/(16 - 1) = 1 = (g(256) - g(16))/(256 - 16)$. By the integral representation~\eqref{eq:loewner_rep}, any non-affine operator monotone function is strictly concave on $(0, \infty)$, so $g$ would have to be affine ($g(e) = e - 271$), contradicting $g(4096) = 0 \ne 3825$.
+(b) All four leading principal minors of $\tau_4 I - P_4$ and the Rayleigh quotient of $Q_4$ at $w_4$ are exact rational identities (also checked in \texttt{verify/verify\_zero\_float.py} and \texttt{lean/LinConj43.lean}), yielding $\lambda_1(P_4) < 503 < \lambda_1(Q_4)$.
 \end{proof}
 
 \section{Master \texorpdfstring{$XY/YX$}{XY/YX} Majorization Theorem, Exact \texorpdfstring{$n = 3$}{n = 3} Characterization, Low-Rank Rigidity, and Universal Frobenius Domination}\label{sec:master}
@@ -479,7 +489,7 @@ Replacing $a$ by $-a$ leaves $P$ and $Q$ unchanged while negating $i W_Q$, givin
 \begin{corollary}[Global majorization at $p = 2$ and $p = -2$]\label{cor:p2_pm2}
 Let $n \ge 1$.
 \begin{enumerate}
-\item[(a)] For all positive semidefinite $A, B \in \M_n(\C)$, $\lambda(A^2 + |BA|^2) \succ \lambda(A^2 + |AB|^2)$.
+\item[(a)] For all positive semidefinite $A, B \in \M_n(\C)$, $\lambda(A^2 + |BA|^2) \succ \lambda(A^2 + |AB|^2)$, recovering the $k = 1$ case of Lin and Wolkowicz~\cite[Corollary~2.3]{LW12}.
 \item[(b)] For all positive definite $A, B \in \M_n(\C)$, $\lambda(A^2 - |BA|^{-2}) \succ \lambda(A^2 - |AB|^{-2})$.
 \end{enumerate}
 \end{corollary}
@@ -506,7 +516,7 @@ Apply Proposition~\ref{prop:bijection}(a) and Theorem~\ref{thm:master_xy} with $
 \]
 Its determinant is $(e_1^{-1} - e_2^{-1})(e_3 - e_2) - (e_2^{-1} - e_3^{-1})(e_2 - e_1) = (e_2 - e_1)(e_3 - e_2)(e_3 - e_1)/(e_1 e_2 e_3) > 0$. By Cramer's rule, $\alpha \ge 0$ if and only if $(k_1 - k_2)(e_3 - e_2) \ge (k_2 - k_3)(e_2 - e_1)$, which is the left inequality of~\eqref{eq:n3_iff}, and $\beta \ge 0$ if and only if $(k_1 - k_2)(e_2^{-1} - e_3^{-1}) \le (k_2 - k_3)(e_1^{-1} - e_2^{-1})$, which is the right inequality of~\eqref{eq:n3_iff}. Setting $c := k_1 - \alpha e_1^{-1} + \beta e_1$ yields $K = \alpha E^{-1} - \beta E + c I$ with $\alpha, \beta \ge 0$, and Theorem~\ref{thm:master_xy} gives $\lambda(H E H + K) \succ \lambda(E^{1/2} H^2 E^{1/2} + K)$ for all Hermitian $H$.
 
-\emph{Necessity.} Consider the real symmetric tridiagonal matrix
+\emph{Necessity over Hermitian $H$.} Consider the indefinite real symmetric tridiagonal matrix
 \[
   H = \begin{pmatrix} 0 & x & 0 \\ x & 0 & y \\ 0 & y & 0 \end{pmatrix}, \qquad x^2 = R(e_3 - e_2) + \delta,\quad y^2 = R(e_2 - e_1),
 \]
@@ -519,7 +529,7 @@ with $R > 0$ large and $\delta \in \R$ fixed. Both $P = H E H + K$ and $Q = E^{1
   Q_{22} = (x^2 + y^2) e_2 + k_2, \qquad
   Q_{13} = \begin{pmatrix} x^2 e_1 + k_1 & x y \sqrt{e_1 e_3} \\ x y \sqrt{e_1 e_3} & y^2 e_3 + k_3 \end{pmatrix}.
 \]
-Setting $L := (e_3 - e_1) e_2$, direct trace-determinant expansion as $R \to \infty$ gives
+Setting $L := (e_3 - e_1) e_2$, exact quadratic-formula expansion of the $2 \times 2$ blocks $P_{13}$ and $Q_{13}$ as $R \to \infty$ gives
 \begin{align*}
   P_{22} &= R L + \delta e_1 + k_2, &
   \lambda_1(P_{13}) &= R L + \delta e_2 + c_P + O(R^{-1}), \\
@@ -536,8 +546,9 @@ Choose $\delta := (k_2 - c_P) / (e_2 - e_1)$, so that $\delta e_1 + k_2 = \delta
 \item If the right inequality of~\eqref{eq:n3_iff} fails, then $c_Q - k_2 = \frac{(e_3 - e_2) e_1 (k_1 - k_2) - (e_2 - e_1) e_3 (k_2 - k_3)}{(e_3 - e_1) e_2} > 0$, so $\lambda_1(Q) - \lambda_1(P) \ge \lambda_1(Q_{13}) - \lambda_1(P) = c_Q - k_2 + O(R^{-1}) > 0$ for large $R$.
 \item If the left inequality of~\eqref{eq:n3_iff} fails, then $k_2 - c_P = \frac{(e_2 - e_1)(k_2 - k_3) - (e_3 - e_2)(k_1 - k_2)}{e_3 - e_1} > 0$, so $\lambda_1(Q) - \lambda_1(P) \ge Q_{22} - \lambda_1(P) = \delta(e_2 - e_1) + O(R^{-1}) = k_2 - c_P + O(R^{-1}) > 0$ for large $R$. (For instance, at $E = \diag(1, 4, 16)$ and $K = -E^2 = \diag(-1, -16, -256)$, taking $x = 7, y = 3$ yields $215 I - P > 0$ while $Q_{22} = 216 > 215$.)
 \end{itemize}
+Note that this tridiagonal family is indefinite and characterizes the wider Hermitian domain of part~(b); for positive definite $(A, B)$ in part~(a), necessity relies on the strictly positive definite construction of Theorem~\ref{thm:refutation}.
 
-(a) For $0 < p \le 2$, $e \mapsto e^{-p/2}$ is convex in $e$ and $s \mapsto s^{p/2}$ is concave in $s = 1/e$, so~\eqref{eq:n3_iff} holds for every triple $0 < e_1 < e_2 < e_3$ (the case of repeated $e_i$ follows by continuity). By Proposition~\ref{prop:bijection}(a) and part~(b), \eqref{eq:lin_conj} holds for all $A, B > 0$ in $\M_3(\C)$, and hence for all $A, B \ge 0$ by continuity. Conversely, for every $p > 2$, Theorem~\ref{thm:refutation} disproves~\eqref{eq:lin_conj} in dimension $n = 3$.
+(a) For $0 < p \le 2$, $e \mapsto e^{-p/2}$ is convex in $e$ and $s \mapsto s^{p/2}$ is concave in $s = 1/e$, so~\eqref{eq:n3_iff} holds for every triple $0 < e_1 < e_2 < e_3$ (the case of repeated $e_i$ follows by continuity). By Proposition~\ref{prop:bijection}(a) and part~(b), \eqref{eq:lin_conj} holds for all $A, B > 0$ in $\M_3(\C)$, and hence for all $A, B \ge 0$ by continuity. Conversely, for every $p > 2$, Theorem~\ref{thm:refutation} disproves~\eqref{eq:lin_conj} for strictly positive definite $A, B \in \M_3(\C)$.
 \end{proof}
 
 \begin{theorem}[Universal spectral-projection domination, Frobenius inequality, and $n \le 2$]\label{thm:frobenius}
@@ -579,7 +590,7 @@ Summing over $1 \le i \le k$ and cancelling the symmetric square $1 \le i, j \le
   = \sum_{k=1}^{n-1} \bigl(f(\sigma_k) - f(\sigma_{k+1})\bigr)
     \sum_{i=1}^k \bigl(\langle v_i, A^2 v_i \rangle - \langle u_i, A^2 u_i \rangle\bigr) \ge 0,
 \]
-using $\sum_{i=1}^n \langle v_i, A^2 v_i \rangle = \Tr(A^2) = \sum_{j=1}^n \langle u_j, A^2 u_j \rangle$. For general $A, B \ge 0$ and continuous non-decreasing $f$, replace $A, B$ by $A + \varepsilon I, B + \varepsilon I$ and let $\varepsilon \to 0^+$; for an arbitrary non-decreasing $f \colon [0, \infty) \to \R$, approximate $f$ on the finite spectrum $\{\sigma_1, \dots, \sigma_n\}$ by a continuous piecewise-linear non-decreasing function matching $f$ on that finite set. Setting $f(s) = s^p$ ($p > 0$) and expanding $\|A^2 + |BA|^p\|_2^2 = \Tr(A^4) + \Tr(|BA|^{2p}) + 2\Tr(A^2 |BA|^p)$ yields $\|A^2 + |BA|^p\|_2 \ge \|A^2 + |AB|^p\|_2$ since $\Tr(|BA|^{2p}) = \Tr(|AB|^{2p})$.
+using $\sum_{i=1}^n \langle v_i, A^2 v_i \rangle = \Tr(A^2) = \sum_{j=1}^n \langle u_j, A^2 u_j \rangle$. Now let $A, B \ge 0$ be arbitrary positive semidefinite matrices and let $f \colon [0, \infty) \to \R$ be any (possibly discontinuous) non-decreasing function. First select a continuous piecewise-linear non-decreasing function $\tilde{f} \colon [0, \infty) \to \R$ that agrees with $f$ on the finite spectrum $\sigma(|BA|) = \sigma(|AB|)$, so that $\tilde{f}(|BA|) = f(|BA|)$ and $\tilde{f}(|AB|) = f(|AB|)$ identically. Next apply the positive definite inequality already established to $\tilde{f}$ and the perturbations $A_\varepsilon := A + \varepsilon I > 0$, $B_\varepsilon := B + \varepsilon I > 0$, and let $\varepsilon \to 0^+$; continuity of $\tilde{f}$ yields $\Tr(A^2 \tilde{f}(|BA|)) \ge \Tr(A^2 \tilde{f}(|AB|))$, hence $\Tr(A^2 f(|BA|)) \ge \Tr(A^2 f(|AB|))$. Setting $f(s) = s^p$ ($p > 0$) and expanding $\|A^2 + |BA|^p\|_2^2 = \Tr(A^4) + \Tr(|BA|^{2p}) + 2\Tr(A^2 |BA|^p)$ yields $\|A^2 + |BA|^p\|_2 \ge \|A^2 + |AB|^p\|_2$ since $\Tr(|BA|^{2p}) = \Tr(|AB|^{2p})$.
 
 (c) For $n = 2$, $P = A^2 + f(|BA|)$ and $Q = A^2 + f(|AB|)$ have equal trace $\lambda_1(P) + \lambda_2(P) = \lambda_1(Q) + \lambda_2(Q)$, while part~(b) gives $\lambda_1(P)^2 + \lambda_2(P)^2 = \Tr(P^2) \ge \Tr(Q^2) = \lambda_1(Q)^2 + \lambda_2(Q)^2$, which is equivalent to $(\lambda_1(P) - \lambda_2(P))^2 \ge (\lambda_1(Q) - \lambda_2(Q))^2$, i.e., $\lambda_1(P) \ge \lambda_1(Q)$ and hence $\lambda(P) \succ \lambda(Q)$.
 \end{proof}
@@ -624,10 +635,10 @@ All exact algebraic factorizations, rational Sylvester-minor certificates, and h
 \item \emph{Lean~4.36.0 \texttt{Init}-only formalization} (\texttt{lean/LinConj43.lean}, compiled under the flag \texttt{-DwarningAsError=true} with zero \texttt{sorry}, zero \texttt{admit}, zero \texttt{native\_decide}, and axioms contained in $\{\texttt{propext}, \texttt{Quot.sound}\}$): mechanizes the universal $3 \times 3$ trace equality, the spectral-projection kernel inequality, the universal strict negativity of $\Delta_{\mathrm{I}}(a/b)$ and $\Delta_{\mathrm{II}}(a/b)$ for all positive integers $a, b$ with $4a < b$, the $n = 3$ dual-convexity cone non-negativity, and all four cleared-denominator Sylvester-minor and Rayleigh certificates.
 \end{enumerate}
 
-In light of Theorems~\ref{thm:refutation}, \ref{thm:spec_norm}, \ref{thm:master_xy}, \ref{thm:n3_exact}, \ref{thm:frobenius}, and~\ref{thm:rank1}, the sole regime of Lin's Conjecture~4.3 that remains open is intermediate Ky Fan sums in dimensions $n \ge 4$ for $0 < p < 2$:
+In light of Theorems~\ref{thm:refutation}, \ref{thm:spec_norm}, \ref{thm:master_xy}, \ref{thm:n3_exact}, \ref{thm:frobenius}, and~\ref{thm:rank1}, together with Proposition~\ref{prop:dual_min} (which covers $k = n - 1$ conditionally when $\lambda_n(P) > \lambda_1(\phi(E))$), the sole remaining open regime of Lin's Conjecture~4.3 consists of intermediate Ky Fan sums $2 \le k \le n - 2$ and the unconditional bottom eigenvalue ($k = n - 1$ when $\lambda_n(P) \le \lambda_1(\phi(E))$) in dimensions $n \ge 4$ for $0 < p < 2$:
 
 \begin{problem}\label{prob:open}
-Let $n \ge 4$, let $H \in \M_n(\C)$ be Hermitian, let $E \in \M_n(\C)$ be positive definite, and let $\phi \colon (0, \infty) \to \R$ be operator-decreasing (in particular, $\phi(e) = e^{-p/2}$ for $0 < p < 2$, corresponding to Conjecture~\ref{conj:lin} via Proposition~\ref{prop:bijection}). Does the full eigenvalue majorization $\lambda(H E H + \phi(E)) \succ \lambda(E^{1/2} H^2 E^{1/2} + \phi(E))$ hold for all intermediate Ky Fan indices $2 \le k \le n - 1$?
+Let $n \ge 4$, let $H \in \M_n(\C)$ be Hermitian, let $E \in \M_n(\C)$ be positive definite, and let $\phi \colon (0, \infty) \to \R$ be operator-decreasing (in particular, $\phi(e) = e^{-p/2}$ for $0 < p < 2$, corresponding to Conjecture~\ref{conj:lin} via Proposition~\ref{prop:bijection}). Does the full eigenvalue majorization $\lambda(H E H + \phi(E)) \succ \lambda(E^{1/2} H^2 E^{1/2} + \phi(E))$ hold for all intermediate Ky Fan indices $2 \le k \le n - 1$ (including $k = n - 1$ without the condition $\lambda_n(P) > \lambda_1(\phi(E))$ of Proposition~\ref{prop:dual_min})?
 \end{problem}
 
 Extensive numerical optimization (with 50-digit checks up to $n = 5$ and spectral condition ratios up to $10^6$) supports an affirmative answer to Open Problem~\ref{prob:open}, while Proposition~\ref{prop:corner1} shows that any proof for $n \ge 4$ must make essential use of operator monotonicity rather than three-point dual-convexity.
@@ -673,6 +684,11 @@ Commun.\ Contemp.\ Math.\ 19(5) (2017), 1650044 (6 pp.); arXiv:1604.04141.
 M.~Lin and H.~Wolkowicz,
 \emph{An eigenvalue majorization inequality for positive semidefinite block matrices},
 Linear Multilinear Algebra 60 (2012), pp.\ 1365 to 1368.
+
+\bibitem{Uch10}
+M.~Uchiyama,
+\emph{Operator monotone functions, positive definite kernels and majorization},
+Proc.\ Amer.\ Math.\ Soc.\ 138 (2010), pp.\ 1985 to 1996.
 
 \end{thebibliography}
 
